@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dart Homes | Basement Suites, Garages, Fences & Remodeling</title>
+  <meta name="description" content="Dart Homes provides home renovations in Calgary & Chestermere: basement suites, garages, fences, and remodeling. Get a free quote." />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --border: rgba(255,255,255,0.10);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.68);
+      --muted2: rgba(255,255,255,0.52);
+      --accent: #fbbf24;
+      --radius: 18px;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --max: 1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(96,165,250,0.15), transparent 60%),
+                  radial-gradient(1100px 700px at 80% 0%, rgba(251,191,36,0.12), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(10px);
+      background: rgba(11,12,16,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 14px; background: #000;
+      display: grid; place-items: center;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      position: relative; flex: 0 0 auto;
+    }
+    .logo .dot { position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .logo span { font-weight: 800; letter-spacing: -0.02em; }
+    .brand-title { line-height: 1.1; }
+    .brand-title b { display:block; font-size: 14px; }
+    .brand-title small { color: var(--muted2); font-size: 12px; }
+    .navlinks { display: none; gap: 18px; align-items: center; }
+    .navlinks a { color: var(--muted); font-size: 14px; }
+    .navlinks a:hover { color: var(--text); }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 14px; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06); color: var(--text);
+      font-weight: 600; font-size: 14px; transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      cursor: pointer; user-select: none;
+    }
+    .btn:hover { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.16); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary {
+      background: linear-gradient(180deg, rgba(251,191,36,0.95), rgba(245,158,11,0.92));
+      color: #111827; border-color: rgba(251,191,36,0.45);
+    }
+    .btn.primary:hover { background: linear-gradient(180deg, rgba(251,191,36,1), rgba(245,158,11,1)); }
+    .hamburger {
+      width: 44px; height: 44px; border-radius: 14px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.05);
+      display: inline-grid; place-items: center;
+    }
+    .hamburger div { width: 18px; height: 2px; background: var(--text); margin: 2px 0; border-radius: 2px; }
+    .mobilemenu { display: none; border-top: 1px solid var(--border); padding: 10px 0 16px; }
+    .mobilemenu a {
+      display:block; padding: 10px 10px; border-radius: 12px;
+      color: var(--muted); font-size: 14px;
+    }
+    .mobilemenu a:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+    .grid2 { display: grid; gap: 22px; }
+    .hero { padding: 64px 0 34px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      font-size: 12px; color: var(--muted);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      padding: 7px 10px; border-radius: 999px;
+    }
+    h1 { margin: 16px 0 10px; font-size: 42px; line-height: 1.05; letter-spacing: -0.03em; }
+    .sub { color: var(--muted); font-size: 16px; line-height: 1.5; max-width: 58ch; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+    .stat { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .stat b { display:block; font-size: 18px; }
+    .stat small { color: var(--muted2); }
+    .hero-card {
+      border-radius: 28px; border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+      box-shadow: var(--shadow); overflow: hidden; position: relative;
+    }
+    .hero-card .photo {
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+      position: relative;
+    }
+    .hero-card .overlay {
+      position:absolute; inset:0;
+      background: radial-gradient(700px 400px at 20% 20%, rgba(96,165,250,0.18), transparent 55%),
+                  radial-gradient(700px 400px at 80% 20%, rgba(251,191,36,0.14), transparent 55%),
+                  linear-gradient(to top, rgba(11,12,16,0.85), transparent 55%);
+    }
+    .hero-card .badges {
+      position:absolute; left: 14px; right: 14px; bottom: 14px;
+      display:grid; gap: 10px; grid-template-columns: 1fr 1fr;
+    }
+    .mini {
+      border-radius: 18px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(11,12,16,0.45); padding: 12px 12px;
+    }
+    .mini b { font-size: 14px; }
+    .mini p { margin: 6px 0 0; font-size: 12px; color: var(--muted2); line-height: 1.4; }
+    .section { padding: 54px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+    .section h2 { font-size: 30px; margin: 0; letter-spacing: -0.02em; }
+    .section .lead { margin: 10px auto 0; color: var(--muted); max-width: 70ch; line-height: 1.6; }
+    .cards { margin-top: 22px; display: grid; gap: 14px; }
+    .card { border-radius: var(--radius); border: 1px solid var(--border); background: rgba(255,255,255,0.05); padding: 16px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    .card li { margin: 6px 0; }
+    .work { display:grid; gap: 14px; margin-top: 22px; }
+    .work .workcard { border-radius: var(--radius); border: 1px solid var(--border); background: rgba(255,255,255,0.05); overflow:hidden; }
+    .work .thumb { aspect-ratio: 16/10; background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04)); position: relative; }
+    .work .thumb .tag {
+      position:absolute; top: 12px; left: 12px;
+      background: rgba(11,12,16,0.60);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 6px 10px; border-radius: 999px; color: var(--muted); font-size: 12px;
+    }
+    .work .meta { padding: 14px 16px 16px; }
+    .work .meta b { display:block; font-size: 16px; }
+    .work .meta p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .process { display:grid; gap: 14px; margin-top: 22px; }
+    .step b { font-size: 14px; }
+    .step p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .faq { margin-top: 22px; max-width: 860px; margin-left:auto; margin-right:auto; }
+    details { border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,0.04); padding: 12px 14px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 600; color: var(--text); }
+    details p { color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
+    .contactgrid { margin-top: 22px; display:grid; gap: 14px; }
+    .contactbox { border-radius: 18px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); padding: 18px; }
+    .contactbox a.link {
+      display:block; padding: 12px 12px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(11,12,16,0.35);
+      margin-top: 10px; color: var(--muted);
+    }
+    .contactbox a.link:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+    form { display:grid; gap: 10px; margin-top: 12px; }
+    input, textarea {
+      width: 100%; padding: 12px 12px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(11,12,16,0.40);
+      color: var(--text); outline: none; font-size: 14px;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    .note { font-size: 12px; color: var(--muted2); margin: 8px 0 0; }
+    footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 28px 0; color: var(--muted2); font-size: 12px; }
+    .footergrid { display:flex; flex-wrap:wrap; gap: 12px; align-items:center; justify-content: space-between; }
+    .footerlinks { display:flex; gap: 14px; flex-wrap:wrap; }
+    .footerlinks a { color: var(--muted); }
+    .footerlinks a:hover { color: var(--text); }
+    @media (min-width: 860px) {
+      .navlinks { display:flex; }
+      .hamburger { display:none; }
+      .mobilemenu { display:none !important; }
+      .grid2 { grid-template-columns: 1.05fr 0.95fr; align-items: center; }
+      h1 { font-size: 52px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .work { grid-template-columns: repeat(3, 1fr); }
+      .process { grid-template-columns: repeat(4, 1fr); }
+      .contactgrid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: 1fr; }
+      .hero { padding-top: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Dart Homes">
+          <div class="logo" aria-hidden="true"><span>DH</span><i class="dot"></i></div>
+          <div class="brand-title">
+            <b>Dart Homes</b>
+            <small>Renovations • Suites • Garages • Fences</small>
+          </div>
+        </a>
+
+        <div class="navlinks" aria-label="Primary">
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#faqs">FAQs</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="tel:+18254541411">Call</a>
+          <a class="btn primary" href="#contact">Get a Quote</a>
+          <button class="hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+            <div></div><div></div><div></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobilemenu" id="mobileMenu">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap grid2">
+        <div>
+          <div class="pills">
+            <span class="pill">Calgary &amp; Chestermere, AB</span>
+            <span class="pill">Quality workmanship</span>
+            <span class="pill">Clear timelines</span>
+          </div>
+
+          <h1>Renovations done right —<br><span style="color:var(--muted);font-weight:600">basement suites, garages, fences &amp; remodeling.</span></h1>
+          <p class="sub">Dart Homes helps homeowners upgrade, add value, and create space that works. Expect clean work, respectful crews, and a simple process from quote to finish.</p>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <a class="btn primary" href="#contact">Get a Free Quote</a>
+            <a class="btn" href="#work">See Our Work</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><b>Fast Quotes</b><small>Clear scope + price</small></div>
+            <div class="stat"><b>Clean Finish</b><small>Detail-oriented work</small></div>
+            <div class="stat"><b>Great Value</b><small>Smart upgrades</small></div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Project highlight">
+          <div class="photo">
+            <div class="overlay"></div>
+            <div class="badges">
+              <div class="mini">
+                <b>Scope-first planning</b>
+                <p>We define the work clearly so budget and timelines stay predictable.</p>
+              </div>
+              <div class="mini">
+                <b>Skilled finish</b>
+                <p>Straight lines, clean edges, and details that hold up.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap" style="text-align:center">
+        <h2>What we build and renovate</h2>
+        <p class="lead">Basement suites, garages, fences, and remodeling — with craftsmanship and care.</p>
+      </div>
+
+      <div class="wrap cards">
+        <div class="card">
+          <h3>Basement Suites</h3>
+          <ul>
+            <li>Full basement development + finishing</li>
+            <li>Framing, drywall, flooring, paint, trim</li>
+            <li>Kitchenettes, bathrooms, layouts</li>
+            <li>Build-to-code guidance and clean workmanship</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Garages</h3>
+          <ul>
+            <li>Detached / attached garage builds</li>
+            <li>Concrete prep + framing coordination</li>
+            <li>Insulation, drywall, finishing options</li>
+            <li>Doors, storage solutions, upgrades</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Fences &amp; Decks</h3>
+          <ul>
+            <li>Pressure-treated &amp; composite options</li>
+            <li>Posts, rails, gates and hardware</li>
+            <li>Repairs and replacements</li>
+            <li>Sturdy, straight, and clean lines</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Remodeling</h3>
+          <ul>
+            <li>Kitchens, bathrooms, and main-floor refresh</li>
+            <li>Feature walls, custom trim, built-ins</li>
+            <li>Drywall repairs + texture matching</li>
+            <li>Smart upgrades that add value</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wrap" style="margin-top:18px">
+        <div class="card" style="border-radius:22px;padding:18px 18px;background:rgba(255,255,255,0.04)">
+          <div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+            <div>
+              <b style="display:block;font-size:16px">Not sure where to start?</b>
+              <div style="color:var(--muted);margin-top:6px">Tell us what you want to build. We’ll help you plan the smartest path and a clear quote.</div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn" href="tel:+18254541411">Call</a>
+              <a class="btn primary" href="#contact">Get a Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap" style="text-align:center">
+        <h2>Recent project highlights</h2>
+        <p class="lead">Replace these placeholders with your real photos and a short description of each project.</p>
+      </div>
+
+      <div class="wrap work">
+        <div class="workcard">
+          <div class="thumb"><span class="tag">Basement Suite</span></div>
+          <div class="meta">
+            <b>Modern Legal Basement Suite</b>
+            <p>Open living area, full kitchen, and bright finishes designed for long-term rental value.</p>
+          </div>
+        </div>
+        <div class="workcard">
+          <div class="thumb"><span class="tag">Garage</span></div>
+          <div class="meta">
+            <b>Double Detached Garage Build</b>
+            <p>Clean framing, insulation, and durable interior finishing with storage-ready layout.</p>
+          </div>
+        </div>
+        <div class="workcard">
+          <div class="thumb"><span class="tag">Fence</span></div>
+          <div class="meta">
+            <b>Backyard Privacy Fence + Gate</b>
+            <p>Straight lines, solid posts, smooth gate swing, and a crisp stain finish.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="wrap" style="text-align:center">
+        <h2>From quote to completion</h2>
+        <p class="lead">A clean, simple workflow that keeps you in control.</p>
+      </div>
+
+      <div class="wrap process">
+        <div class="card step">
+          <b>1) Contact</b>
+          <p>Tell us what you want to build. Share photos, rough dimensions, and your timeline.</p>
+        </div>
+        <div class="card step">
+          <b>2) Scope &amp; Quote</b>
+          <p>We define scope clearly and provide a straightforward quote with options.</p>
+        </div>
+        <div class="card step">
+          <b>3) Build</b>
+          <p>We show up on time, keep the site tidy, and provide regular updates.</p>
+        </div>
+        <div class="card step">
+          <b>4) Final Walkthrough</b>
+          <p>We review the work with you, handle touch-ups, and close out clean.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faqs">
+      <div class="wrap" style="text-align:center">
+        <h2>Questions homeowners ask</h2>
+        <p class="lead">If you don’t see your question here, send us a message.</p>
+      </div>
+
+      <div class="wrap faq">
+        <details>
+          <summary>Do you do free estimates?</summary>
+          <p>Yes — we can provide a straightforward estimate after a quick site visit or a detailed call with photos and measurements.</p>
+        </details>
+        <details>
+          <summary>Can you help with permits / code for a basement suite?</summary>
+          <p>We can guide you on typical requirements and coordinate with the right professionals when permits, inspections, or specialized trades are needed.</p>
+        </details>
+        <details>
+          <summary>How do you handle timelines?</summary>
+          <p>We set a clear scope and schedule up front. You’ll get simple milestones and regular updates so there are no surprises.</p>
+        </details>
+        <details>
+          <summary>Are you insured?</summary>
+          <p>We can provide proof of insurance upon request. If your project requires additional coverage, we’ll advise before work starts.</p>
+        </details>
+        <details>
+          <summary>What areas do you serve?</summary>
+          <p>Calgary, Chestermere, and surrounding areas. If you’re outside the city, message us and we’ll confirm.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap" style="text-align:center">
+        <h2>Get a free quote</h2>
+        <p class="lead">Send a few details and we’ll get back to you with next steps.</p>
+      </div>
+
+      <div class="wrap contactgrid">
+        <div class="contactbox">
+          <b style="font-size:16px">Contact details</b>
+          <div style="color:var(--muted);margin-top:6px">Prefer a quick call? Reach us here.</div>
+
+          <a class="link" href="tel:+18254541411"><b style="color:var(--text)">Call</b><br><span style="color:var(--muted)">(825) 454-1411</span></a>
+          <a class="link" href="mailto:info@darthomes.ca"><b style="color:var(--text)">Email</b><br><span style="color:var(--muted)">info@darthomes.ca</span></a>
+          <div class="link" style="margin-top:10px">
+            <b style="color:var(--text)">Service area</b><br><span style="color:var(--muted)">Calgary &amp; Chestermere, AB</span>
+          </div>
+
+          <div style="margin-top:12px;border:1px solid rgba(255,255,255,0.10);background:rgba(255,255,255,0.03);padding:12px;border-radius:14px">
+            <b style="font-size:13px">Tip for faster quotes</b>
+            <div style="color:var(--muted);margin-top:6px;font-size:13px;line-height:1.5">
+              Include photos, rough dimensions, your target timeline, and whether materials are selected.
+            </div>
+          </div>
+        </div>
+
+        <div class="contactbox">
+          <b style="font-size:16px">Request a quote</b>
+          <div style="color:var(--muted);margin-top:6px">This is a simple email form (no account required).</div>
+
+          <form id="quoteForm">
+            <input name="name" placeholder="Name" required>
+            <input name="phone" placeholder="Phone (optional)">
+            <input name="email" type="email" placeholder="Email" required>
+            <textarea name="message" placeholder="Example: Basement suite in NE Calgary, ~900 sq ft, want a full bath + kitchenette, hoping to start in April." required></textarea>
+            <button class="btn primary" type="submit">Send request</button>
+          </form>
+          <p class="note">When you’re ready, I can connect this to an online form service so messages arrive even if the visitor doesn’t use email apps.</p>
+          <p class="note" id="sentMsg" style="display:none;color:rgba(255,255,255,0.75)">Opening your email app…</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap footergrid">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="logo" aria-hidden="true" style="width:38px;height:38px;border-radius:14px"><span>DH</span><i class="dot"></i></div>
+          <div>
+            <div style="color:rgba(255,255,255,0.85);font-weight:700">Dart Homes</div>
+            <div style="color:var(--muted2)">Renovations • Basement Suites • Garages • Fences • Remodeling</div>
+          </div>
+        </div>
+        <div class="footerlinks">
+          <a href="tel:+18254541411">(825) 454-1411</a>
+          <a href="mailto:info@darthomes.ca">info@darthomes.ca</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+      <div class="wrap" style="margin-top:14px">© 2026 Dart Homes. All rights reserved.</div>
+    </footer>
+  </main>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const open = menu.style.display === 'block';
+        menu.style.display = open ? 'none' : 'block';
+        btn.setAttribute('aria-expanded', String(!open));
+      });
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        menu.style.display = 'none';
+        btn.setAttribute('aria-expanded', 'false');
+      }));
+    }
+
+    const form = document.getElementById('quoteForm');
+    const sentMsg = document.getElementById('sentMsg');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = data.get('name');
+        const phone = data.get('phone');
+        const email = data.get('email');
+        const message = data.get('message');
+        const subject = encodeURIComponent('Quote Request — Dart Homes');
+        const body = encodeURIComponent(
+          'Name: ' + name + '\n' +
+          'Phone: ' + (phone || '') + '\n' +
+          'Email: ' + email + '\n\n' +
+          'Project details:\n' + message
+        );
+        if (sentMsg) sentMsg.style.display = 'block';
+        window.location.href = 'mailto:info@darthomes.ca?subject=' + subject + '&body=' + body;
+        setTimeout(() => { if (sentMsg) sentMsg.style.display = 'none'; }, 4000);
+        form.reset();
+      });
+    }
+  </script>
+</body>
+</html>
